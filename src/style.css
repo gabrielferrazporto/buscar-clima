@@ -1,0 +1,91 @@
+/* Inclui bordas e espaçamentos internos no cálculo das dimensões dos elementos. */
+* {
+  box-sizing: border-box;
+}
+
+/* Estilos gerais da página: fonte e cores principais. */
+:root {
+  font-family: system-ui, sans-serif;
+  background-color: #111827;
+  color: #111827;
+}
+
+/* Remove a margem padrão aplicada pelo navegador. */
+body {
+  margin: 0;
+}
+
+/* Centraliza a aplicação e mantém margens laterais em telas menores. */
+#app {
+  width: calc(100% - 32px);
+  max-width: 800px;
+  margin: 64px auto;
+}
+
+/* Limita a largura do formulário e permite posicionar a lupa dentro dele. */
+.search-form {
+  position: relative;
+  max-width: 480px;
+  margin: 0 auto 24px;
+}
+
+/* Estiliza o campo de texto, reservando espaço à direita para a lupa. */
+.search-form input {
+  width: 100%;
+  height: 48px;
+  padding: 0 48px 0 16px;
+  border: 1px solid #d1d5db;
+  border-radius: 12px;
+  background-color: #fff;
+  color: #111827;
+  font: inherit;
+}
+
+/* Posiciona o botão de busca no lado direito do campo. */
+.search-form button {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 48px;
+  height: 48px;
+  border: 0;
+  border-radius: 12px;
+  background: transparent;
+  font-size: 20px;
+  cursor: pointer;
+}
+
+/* Destaca o campo e o botão quando recebem foco pelo teclado. */
+.search-form input:focus-visible,
+.search-form button:focus-visible {
+  outline: 2px solid #2563eb;
+  outline-offset: -3px;
+}
+
+/* Define o fundo, os cantos e o espaçamento interno do painel. */
+.weather-panel {
+  padding: 32px;
+  border-radius: 20px;
+  background-color: #fff;
+}
+
+/* Centraliza o conteúdo dos estados do painel e define seu espaçamento. */
+.panel-state {
+  min-height: 120px;
+  display: grid;
+  place-content: center;
+  gap: 12px;
+  text-align: center;
+  color: #4b5563;
+}
+
+/* Aumenta o tamanho do ícone exibido no estado inicial. */
+.weather-icon {
+  font-size: 40px;
+}
+
+/* Ajusta o espaçamento e a altura das linhas da mensagem. */
+.panel-state p {
+  margin: 0;
+  line-height: 1.5;
+}

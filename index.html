@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <!-- Permite exibir corretamente acentos e caracteres especiais. -->
+    <meta charset="UTF-8" />
+    <!-- Define um ícone vazio temporário para a aba do navegador. -->
+    <link rel="icon" href="data:," />
+    <!-- Ajusta a largura da página ao tamanho da tela do dispositivo. -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Buscar Clima</title>
+  </head>
+  <body>
+    <main id="app">
+      <!-- Formulário para pesquisar uma cidade pelo nome. -->
+      <form id="search-form" class="search-form" role="search">
+        <!-- O campo aceita texto e possui um rótulo para leitores de tela. -->
+        <input
+          id="city"
+          name="city"
+          type="text"
+          placeholder="Digite o nome da cidade"
+          aria-label="Nome da cidade"
+          autocomplete="off"
+        />
+        <!-- A lupa envia o formulário e possui um nome acessível. -->
+        <button type="submit" aria-label="Buscar cidade">
+          <span aria-hidden="true">🔍</span>
+        </button>
+      </form>
+
+      <!-- Painel que receberá os diferentes estados da consulta de clima. -->
+      <section id="weather-panel" class="weather-panel" aria-label="Informações meteorológicas" aria-live="polite">
+        <!-- Orientação exibida antes da primeira busca. -->
+        <div class="panel-state">
+          <span class="weather-icon" aria-hidden="true">☁️</span>
+          <p>Digite o nome de uma cidade para consultar o clima</p>
+        </div>
+      </section>
+    </main>
+    <!-- Carrega o TypeScript responsável pela interação com a página. -->
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

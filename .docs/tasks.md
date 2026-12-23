@@ -175,7 +175,7 @@ O [PRD do Buscar Clima](./prd.md) é a fonte de referência para os requisitos, 
 
 ## Etapa 5 — Validação final
 
-- [ ] **T13 — Validar todos os critérios de aceitação do MVP**
+- [x] **T13 — Validar todos os critérios de aceitação do MVP**
 
   **Referências no PRD** — §§ 3, 7, 9 e 9.1.
 

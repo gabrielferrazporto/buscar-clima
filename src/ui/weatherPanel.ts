@@ -1,4 +1,5 @@
-import type { CurrentWeather, Location } from '../services/openMeteo'
+import type { Location } from '../types/location'
+import type { CurrentWeather } from '../types/weather'
 import {
   formatDayPeriod,
   formatLocalDate,

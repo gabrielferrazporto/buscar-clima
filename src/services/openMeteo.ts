@@ -1,29 +1,8 @@
-export type Location = {
-  name: string
-  latitude: number
-  longitude: number
-  timezone: string
-  country_code: string
-}
+import type { Location } from '../types/location'
+import type { CurrentWeather, WeatherUnits, WeatherValues } from '../types/weather'
 
-export type WeatherValues = {
-  time: string
-  temperature_2m: number
-  relative_humidity_2m: number
-  apparent_temperature: number
-  is_day: 0 | 1
-  precipitation_probability: number
-  wind_speed_10m: number
-  wind_direction_10m: number
-  weather_code: number
-}
-
-export type WeatherUnits = Record<keyof WeatherValues, string>
-
-export type CurrentWeather = {
-  current: WeatherValues
-  current_units: WeatherUnits
-}
+// Mantém a compatibilidade com os tipos exportados anteriormente pelo serviço.
+export type { Location, CurrentWeather, WeatherUnits, WeatherValues }
 
 const GEOCODING_URL = 'https://geocoding-api.open-meteo.com/v1/search'
 const FORECAST_URL = 'https://api.open-meteo.com/v1/forecast'

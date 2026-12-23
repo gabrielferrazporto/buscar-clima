@@ -1,8 +1,6 @@
-export type WeatherCondition = {
-  description: string
-  icon: string
-  nightIcon?: string
-}
+import type { WeatherCondition } from '../types/weather'
+
+export type { WeatherCondition }
 
 // Tabela de códigos WMO com descrições em português e ícones representativos.
 const WEATHER_CONDITIONS: Record<number, WeatherCondition> = {

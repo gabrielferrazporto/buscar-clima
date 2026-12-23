@@ -26,7 +26,7 @@ O [PRD do Buscar Clima](./prd.md) é a fonte de referência para os requisitos, 
 
 ## Etapa 2 — Serviços e tratamento dos dados
 
-- [ ] **T02 — Implementar o serviço de geocodificação**
+- [x] **T02 — Implementar o serviço de geocodificação**
 
   **Referências no PRD** — §§ 6.3, 6.4 e 6.6. RF-02, RF-03, RNF-05, RNF-07.
 
@@ -39,7 +39,7 @@ O [PRD do Buscar Clima](./prd.md) é a fonte de referência para os requisitos, 
   - Entradas vazias, compostas por espaços ou de tipo incompatível retornam `null` sem requisição. Coordenadas iguais a zero são aceitas, e coordenadas inválidas são rejeitadas.
   - Erros HTTP, erros da API, JSON malformado, falhas de rede e requisições que excedam o limite de tempo retornam `null` sem rejeições não tratadas.
 
-- [ ] **T03 — Implementar a consulta e a validação do clima atual**
+- [x] **T03 — Implementar a consulta e a validação do clima atual**
 
   **Referências no PRD** — §§ 6.3, 6.5 e 6.6. RF-04, RNF-05, RNF-07.
 
@@ -54,7 +54,7 @@ O [PRD do Buscar Clima](./prd.md) é a fonte de referência para os requisitos, 
   - Respostas com campos ou unidades obrigatórios ausentes, tipos incompatíveis, números não finitos, datas locais inválidas ou valores fora dos limites definidos no § 6.6 retornam `null`.
   - Erros HTTP, erros da API, JSON malformado, falhas de rede e tempo limite retornam `null`. O módulo funciona independentemente do DOM.
 
-- [ ] **T04 — Implementar as funções de formatação**
+- [x] **T04 — Implementar as funções de formatação**
 
   **Referências no PRD** — § 5.3. RF-05, RF-06, RF-07, RF-12.
 
@@ -67,7 +67,7 @@ O [PRD do Buscar Clima](./prd.md) é a fonte de referência para os requisitos, 
   - Valores `is_day` iguais a `0` e `1` produzem, respectivamente, “Noite” e “Dia”.
   - Uma data como `2026-12-22T00:15` é exibida em português como terça-feira, 22 de dezembro, inclusive quando o navegador utiliza outro fuso horário.
 
-- [ ] **T05 — Implementar o mapeamento das condições meteorológicas**
+- [x] **T05 — Implementar o mapeamento das condições meteorológicas**
 
   **Referências no PRD** — §§ 5.1 e 6.7. RF-12.
 

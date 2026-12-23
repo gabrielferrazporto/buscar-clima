@@ -20,12 +20,15 @@
           type="text"
           placeholder="Digite o nome da cidade"
           aria-label="Nome da cidade"
+          aria-describedby="search-feedback"
           autocomplete="off"
         />
         <!-- A lupa envia o formulário e possui um nome acessível. -->
         <button type="submit" aria-label="Buscar cidade">
           <span aria-hidden="true">🔍</span>
         </button>
+        <!-- Mensagem de validação associada ao campo, preenchida quando necessário. -->
+        <p id="search-feedback" class="search-feedback" role="alert"></p>
       </form>
 
       <!-- Painel que receberá os diferentes estados da consulta de clima. -->
@@ -36,6 +39,73 @@
           <p>Digite o nome de uma cidade para consultar o clima</p>
         </div>
       </section>
+
+      <!-- Estado apresentado enquanto as informações do clima são consultadas. -->
+      <template id="weather-loading-template">
+        <div class="panel-state">
+          <progress aria-label="Buscando informações do clima"></progress>
+          <p>Buscando informações do clima…</p>
+        </div>
+      </template>
+
+      <!-- Estado apresentado quando a cidade ou seu clima não está disponível. -->
+      <template id="weather-no-results-template">
+        <div class="panel-state">
+          <span class="weather-icon" aria-hidden="true">🔎</span>
+          <p>Não foi possível encontrar informações do clima para esta cidade. Tente pesquisar novamente</p>
+        </div>
+      </template>
+
+      <!-- Modelo do painel de sucesso, exibido somente após uma consulta válida. -->
+      <template id="weather-result-template">
+        <div class="weather-result">
+          <div class="weather-content">
+            <!-- Resumo das condições atuais da cidade. -->
+            <section class="weather-summary" aria-label="Resumo meteorológico">
+              <span id="weather-condition-icon" class="weather-icon" aria-hidden="true"></span>
+              <p id="weather-temperature" class="weather-temperature"></p>
+              <p id="weather-condition" class="weather-condition"></p>
+              <h1 id="weather-location" class="weather-location"></h1>
+              <p id="weather-date" class="weather-date"></p>
+              <p class="weather-period">
+                <span id="weather-period-icon" aria-hidden="true"></span>
+                <span id="weather-period"></span>
+              </p>
+            </section>
+
+            <!-- Cada cartão relaciona um indicador meteorológico ao seu valor. -->
+            <dl class="weather-indicators" aria-label="Indicadores meteorológicos">
+              <div class="weather-indicator">
+                <dt><span aria-hidden="true">💧</span> Umidade relativa</dt>
+                <dd id="weather-humidity"></dd>
+              </div>
+
+              <div class="weather-indicator">
+                <dt><span aria-hidden="true">🌡️</span> Sensação térmica</dt>
+                <dd id="weather-apparent-temperature"></dd>
+              </div>
+
+              <div class="weather-indicator">
+                <dt><span aria-hidden="true">🌧️</span> Probabilidade de precipitação</dt>
+                <dd id="weather-precipitation-probability"></dd>
+              </div>
+
+              <div class="weather-indicator">
+                <dt><span aria-hidden="true">💨</span> Vento</dt>
+                <dd id="weather-wind-speed"></dd>
+                <dd id="weather-wind-direction" class="weather-wind-direction"></dd>
+              </div>
+            </dl>
+          </div>
+
+          <!-- Identifica as fontes das informações apresentadas no painel. -->
+          <footer class="weather-credits">
+            Dados meteorológicos de <a href="https://open-meteo.com/">Open-Meteo</a>
+            (<a href="https://open-meteo.com/en/license">licença</a>).
+            Dados de localização de <a href="https://www.geonames.org/">GeoNames</a>.
+          </footer>
+        </div>
+      </template>
     </main>
     <!-- Carrega o TypeScript responsável pela interação com a página. -->
     <script type="module" src="/src/main.ts"></script>

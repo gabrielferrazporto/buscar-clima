@@ -81,7 +81,7 @@ O [PRD do Buscar Clima](./prd.md) é a fonte de referência para os requisitos, 
 
 ## Etapa 3 — Interface e integração
 
-- [ ] **T06 — Implementar o resumo meteorológico**
+- [x] **T06 — Implementar o resumo meteorológico**
 
   **Referências no PRD** — §§ 5.1, 5.3 e 8.4. RF-05, RF-06, RF-12, RNF-06.
 
@@ -93,7 +93,7 @@ O [PRD do Buscar Clima](./prd.md) é a fonte de referência para os requisitos, 
   - A temperatura, a data, o período do dia e a condição aparecem formatados corretamente, com o ícone meteorológico correspondente.
   - Uma segunda renderização substitui os valores anteriores. Um nome de cidade contendo caracteres HTML é apresentado como texto, sem inserir elementos ou executar código.
 
-- [ ] **T07 — Implementar os cartões de indicadores e a atribuição das fontes**
+- [x] **T07 — Implementar os cartões de indicadores e a atribuição das fontes**
 
   **Referências no PRD** — §§ 5.2, 5.3, 7 (RNF-08) e 8.4. RF-07.
 
@@ -105,7 +105,7 @@ O [PRD do Buscar Clima](./prd.md) é a fonte de referência para os requisitos, 
   - O cartão de vento apresenta velocidade e direção juntas. Dados simulados com velocidade e probabilidade iguais a zero e sensação térmica negativa são exibidos corretamente.
   - O painel completo inclui os créditos à Open-Meteo, com links para o provedor e a licença, e à GeoNames, conforme RNF-08.
 
-- [ ] **T08 — Implementar os estados do painel e o feedback do formulário**
+- [x] **T08 — Implementar os estados do painel e o feedback do formulário**
 
   **Referências no PRD** — §§ 4, 8.3 e 8.6. RF-02, RF-08, RF-09, RF-10, RF-11.
 
@@ -118,7 +118,7 @@ O [PRD do Buscar Clima](./prd.md) é a fonte de referência para os requisitos, 
   - No carregamento, os resultados anteriores ficam ocultos, o indicador de progresso fica visível e novos envios são bloqueados.
   - Ao mudar para sucesso ou sem resultados, o indicador desaparece, o envio volta a ser permitido e o texto digitado permanece no campo.
 
-- [ ] **T09 — Integrar o fluxo completo de busca**
+- [x] **T09 — Integrar o fluxo completo de busca**
 
   **Referências no PRD** — §§ 2, 3, 4 e 6.6. RF-01 a RF-12, RNF-04, RNF-05.
 

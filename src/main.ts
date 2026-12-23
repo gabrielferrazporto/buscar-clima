@@ -41,18 +41,14 @@ searchForm.addEventListener('submit', async (event) => {
     }
 
     // Consulta o clima somente quando a localização retornada é válida.
-    const weather = await getCurrentWeather(
-      location.latitude,
-      location.longitude,
-      location.timezone,
-    )
-    if (!weather) {
-      showNoResults()
-      return
-    }
+    const weather = await getCurrentWeather(location.latitude, location.longitude, location.timezone)
 
-    // Exibe todos os dados de uma só vez, encerrando o carregamento.
-    showSuccess(location, weather)
+    // Exibe o resultado completo ou o estado sem resultados.
+    if (weather) {
+      showSuccess(location, weather)
+    } else {
+      showNoResults()
+    }
   } catch {
     // Garante a liberação do formulário mesmo diante de uma falha inesperada.
     showNoResults()

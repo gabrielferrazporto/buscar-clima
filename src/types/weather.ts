@@ -12,7 +12,17 @@ export type WeatherValues = {
 }
 
 // Unidades de medida correspondentes a cada valor meteorológico.
-export type WeatherUnits = Record<keyof WeatherValues, string>
+export type WeatherUnits = {
+  time: string
+  temperature_2m: string
+  relative_humidity_2m: string
+  apparent_temperature: string
+  is_day: string
+  precipitation_probability: string
+  wind_speed_10m: string
+  wind_direction_10m: string
+  weather_code: string
+}
 
 // Resposta validada da API, contendo os valores e suas unidades.
 export type CurrentWeather = {

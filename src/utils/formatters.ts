@@ -31,9 +31,12 @@ const WIND_DIRECTIONS = [
 ]
 
 export function formatWindDirection(degrees: number, unit: string): string {
-  // Arredonda para o setor mais próximo, fazendo 360° corresponder ao Norte.
-  const sector = Math.round(degrees / 45) % WIND_DIRECTIONS.length
-  const direction = WIND_DIRECTIONS[sector]
+  // Cada direção cobre um setor de 45 graus.
+  const sector = Math.round(degrees / 45)
+
+  // O resto da divisão faz o último setor (360°) voltar ao Norte.
+  const index = sector % WIND_DIRECTIONS.length
+  const direction = WIND_DIRECTIONS[index]
 
   // Preserva o ângulo recebido ao exibi-lo em graus inteiros.
   return `${direction} (${formatNumber(degrees, 0)}${unit})`

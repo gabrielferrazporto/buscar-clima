@@ -55,7 +55,10 @@ export function getWeatherCondition(code: number, isDay: 0 | 1): WeatherConditio
     return { description: 'Condição desconhecida', icon: '❔' }
   }
 
-  const icon = isDay === 0 && condition.nightIcon ? condition.nightIcon : condition.icon
+  let icon = condition.icon
+  if (isDay === 0 && condition.nightIcon) {
+    icon = condition.nightIcon
+  }
 
   return { description: condition.description, icon }
 }

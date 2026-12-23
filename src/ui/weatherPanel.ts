@@ -19,34 +19,32 @@ export function renderWeatherPanel(
   // Clona o modelo HTML para montar um novo resultado a cada busca.
   const template = document.querySelector<HTMLTemplateElement>('#weather-result-template')!
   const result = template.content.cloneNode(true) as DocumentFragment
-  const { current, current_units: units } = weather
+  const current = weather.current
+  const units = weather.current_units
   const condition = getWeatherCondition(current.weather_code, current.is_day)
 
   // Insere os dados como texto para evitar a execução de HTML vindo da API.
-  result.querySelector('#weather-temperature')!.textContent = formatTemperature(current.temperature_2m, units.temperature_2m)
-  result.querySelector('#weather-location')!.textContent = `${location.name}, ${location.country_code}`
-  result.querySelector('#weather-date')!.textContent = formatLocalDate(current.time)
-  result.querySelector('#weather-period')!.textContent = formatDayPeriod(current.is_day)
-  result.querySelector('#weather-period-icon')!.textContent = current.is_day === 1 ? '☀️' : '🌙'
-  result.querySelector('#weather-condition')!.textContent = condition.description
-  result.querySelector('#weather-condition-icon')!.textContent = condition.icon
+  function setText(id: string, text: string): void {
+    result.getElementById(id)!.textContent = text
+  }
+
+  setText('weather-temperature', formatTemperature(current.temperature_2m, units.temperature_2m))
+  setText('weather-location', `${location.name}, ${location.country_code}`)
+  setText('weather-date', formatLocalDate(current.time))
+  setText('weather-period', formatDayPeriod(current.is_day))
+  setText('weather-period-icon', current.is_day === 1 ? '☀️' : '🌙')
+  setText('weather-condition', condition.description)
+  setText('weather-condition-icon', condition.icon)
 
   // Preenche os quatro cartões, usando as unidades recebidas da API.
-  result.querySelector('#weather-humidity')!.textContent = formatPercentage(
-    current.relative_humidity_2m, units.relative_humidity_2m,
+  setText('weather-humidity', formatPercentage(current.relative_humidity_2m, units.relative_humidity_2m))
+  setText('weather-apparent-temperature', formatTemperature(current.apparent_temperature, units.apparent_temperature))
+  setText(
+    'weather-precipitation-probability',
+    formatPercentage(current.precipitation_probability, units.precipitation_probability),
   )
-  result.querySelector('#weather-apparent-temperature')!.textContent = formatTemperature(
-    current.apparent_temperature, units.apparent_temperature,
-  )
-  result.querySelector('#weather-precipitation-probability')!.textContent = formatPercentage(
-    current.precipitation_probability, units.precipitation_probability,
-  )
-  result.querySelector('#weather-wind-speed')!.textContent = formatWindSpeed(
-    current.wind_speed_10m, units.wind_speed_10m,
-  )
-  result.querySelector('#weather-wind-direction')!.textContent = formatWindDirection(
-    current.wind_direction_10m, units.wind_direction_10m,
-  )
+  setText('weather-wind-speed', formatWindSpeed(current.wind_speed_10m, units.wind_speed_10m))
+  setText('weather-wind-direction', formatWindDirection(current.wind_direction_10m, units.wind_direction_10m))
 
   // Substitui o conteúdo anterior pelo resultado recém-montado.
   panel.replaceChildren(result)

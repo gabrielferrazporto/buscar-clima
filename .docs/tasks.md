@@ -135,7 +135,7 @@ O [PRD do Buscar Clima](./prd.md) é a fonte de referência para os requisitos, 
 
 ## Etapa 4 — Design e usabilidade
 
-- [ ] **T10 — Implementar a identidade visual e o layout desktop**
+- [x] **T10 — Implementar a identidade visual e o layout desktop**
 
   **Referências no PRD** — §§ 8.1 a 8.4 e 8.6.
 
@@ -148,7 +148,7 @@ O [PRD do Buscar Clima](./prd.md) é a fonte de referência para os requisitos, 
   - A temperatura possui o maior destaque visual, os cartões e seus ícones estão legíveis e os créditos aparecem próximos aos dados.
   - Os estados inicial, carregando e sem resultados ocupam a mesma região visual do painel, conforme o § 8.6.
 
-- [ ] **T11 — Adaptar o layout para tablets e celulares**
+- [x] **T11 — Adaptar o layout para tablets e celulares**
 
   **Referências no PRD** — §§ 8.3, 8.5. RNF-01, RNF-02.
 
@@ -160,7 +160,7 @@ O [PRD do Buscar Clima](./prd.md) é a fonte de referência para os requisitos, 
   - Em telas estreitas, a sidebar fica acima dos indicadores dentro do mesmo painel. Os cartões passam para uma coluna quando necessário.
   - O campo de busca mantém largura fluida e altura de pelo menos 44 px. Nomes longos de cidades e textos dos estados se ajustam sem ultrapassar o painel.
 
-- [ ] **T12 — Validar e ajustar acessibilidade e segurança da interface**
+- [x] **T12 — Validar e ajustar acessibilidade e segurança da interface**
 
   **Referências no PRD** — §§ 7 (RNF-03, RNF-06), 8.3 e 8.5.
 

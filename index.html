@@ -11,28 +11,34 @@
   </head>
   <body>
     <main id="app">
+      <!-- Título principal disponível para tecnologias assistivas. -->
+      <h1 class="visually-hidden">Buscar Clima</h1>
+
       <!-- Formulário para pesquisar uma cidade pelo nome. -->
-      <form id="search-form" class="search-form" role="search">
+      <form id="search-form" class="search-form" role="search" aria-label="Consulta de clima">
         <!-- O campo aceita texto e possui um rótulo para leitores de tela. -->
+        <label for="city" class="visually-hidden">Nome da cidade</label>
         <input
           id="city"
           name="city"
           type="text"
           placeholder="Digite o nome da cidade"
-          aria-label="Nome da cidade"
           aria-describedby="search-feedback"
           autocomplete="off"
         />
         <!-- A lupa envia o formulário e possui um nome acessível. -->
         <button type="submit" aria-label="Buscar cidade">
-          <span aria-hidden="true">🔍</span>
+          <span class="search-icon" aria-hidden="true"></span>
         </button>
         <!-- Mensagem de validação associada ao campo, preenchida quando necessário. -->
         <p id="search-feedback" class="search-feedback" role="alert"></p>
       </form>
 
+      <!-- Anuncia as mudanças de estado da busca aos leitores de tela. -->
+      <p id="search-status" class="visually-hidden" role="status" aria-live="polite" aria-atomic="true"></p>
+
       <!-- Painel que receberá os diferentes estados da consulta de clima. -->
-      <section id="weather-panel" class="weather-panel" aria-label="Informações meteorológicas" aria-live="polite">
+      <section id="weather-panel" class="weather-panel" aria-label="Informações meteorológicas">
         <!-- Orientação exibida antes da primeira busca. -->
         <div class="panel-state">
           <span class="weather-icon" aria-hidden="true">☁️</span>
@@ -65,7 +71,7 @@
               <span id="weather-condition-icon" class="weather-icon" aria-hidden="true"></span>
               <p id="weather-temperature" class="weather-temperature"></p>
               <p id="weather-condition" class="weather-condition"></p>
-              <h1 id="weather-location" class="weather-location"></h1>
+              <h2 id="weather-location" class="weather-location"></h2>
               <p id="weather-date" class="weather-date"></p>
               <p class="weather-period">
                 <span id="weather-period-icon" aria-hidden="true"></span>
